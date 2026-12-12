@@ -1,0 +1,47 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: "Autenticacion"
+  devtools:
+    add-properties: false
+  h2:
+    console:
+      enabled: true
+      path: "/h2"
+  profiles:
+    include: null
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  endpoint:
+    health:
+      probes:
+        enabled: true
+cors:
+  allowed-origins: "http://localhost:4200,http://localhost:8080"
+
+adapters:
+  r2dbc:
+    host: "localhost"
+    port: 5432
+    database: "autenticacion"
+    schema: "public"
+    username: "test"
+    password: "P@55w0rd"
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /api-docs   # endpoint JSON de OpenAPI
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+jwt:
+  secret-key: "SoyJorgeYMeGustaElBootCampaDePragma2025"
+  expiracion: 3600000
+logging:
+  level:
+    co.com.crediya: INFO
